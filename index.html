@@ -61,45 +61,78 @@
                 <p id="resvClose">X</p>
                 <div class="resvCard">
                     <h1>Laundry Reservation</h1>
-                    <div class="resvR">
-                        <div class="resvF">
-                            <h2>Name:</h2>
-                            <input type="text" placeholder="Please Enter Your Name Here...">
-                        </div>
-                        <div class="resvF">
-                            <h2>Address:</h2>
-                            <input type="text" placeholder="Please Enter Your Adress Here...">
-                        </div>
-                    </div>
-                    <div class="resvR2">
-                        <div class="resvF">
-                            <h2>Contact:</h2>
-                            <input type="tel" placeholder="Please Enter Your Phone Number Here...">
-                        </div>
-                    </div>
-                    <!-- <div class="resvR2">
-                        <div class="resvF">
-                            <h2>Select Type:</h2>
-                            <p>later</p>
-                        </div>
-                        <div class="resvF">
-                            <h2>Qty:</h2>
-                            <p>later</p>
-                        </div>
-                    </div> -->
-                    <div class="resvR3">
-                        <h2>Order items</h2>
-                        <form id="orderForm">
-                            <div id="rowsContainer"></div>
-                            <div class="actions">
-                                <button type="submit" id="form-submit-btn">Submit order</button>
+                    <form id="contact-form" action="https://formsubmit.co/hunicastt@gmail.com" method="POST">
+                        <div id="form-status" class="status"></div>
+                        <label for="name">Name</label>
+                        <input id="name" name="name" type="text" placeholder="Your name" required>
+
+                        <label for="email">Email</label>
+                        <input id="email" name="email" type="email" placeholder="your@email.com" required>
+
+                        <label for="address">Address</label>
+                        <input id="adress" name="address" type="text" placeholder="Your address" required>
+
+                        <hr style="margin:16px 0">
+
+                        <label>Add items (select item → enter weight → choose service → Add)</label>
+                        <div class="row" style="align-items:flex-end">
+                            <div style="flex:2">
+                                <select id="item-type">
+                                    <option value="Pants">Pants</option>
+                                    <option value="Shirt">Shirt</option>
+                                    <option value="Dress">Dress</option>
+                                    <option value="Doll">Doll</option>
+                                    <option value="Bed Sheet">Bed Sheet</option>
+                                    <option value="Bed Cover">Bed Cover</option>
+                                </select>
                             </div>
-                        </form>
-                    </div>
-                    <div class="dateDiv">
-                        <p>Please set up a pickup date</p>
-                        <input type="date" id="myDate" value="2000-05-05">
-                    </div>
+                            <div style="flex:1">
+                                <input id="item-weight" type="number" min="0.01" step="0.01" placeholder="kg"
+                                    aria-label="Weight (kg)" />
+                            </div>
+                            <div style="flex:1">
+                                <select id="service-type">
+                                    <option value="Standard">Standard</option>
+                                    <option value="Dry Clean">Dry Clean</option>
+                                    <option value="Express">Express</option>
+                                </select>
+                            </div>
+                            <div style="flex:0 0 120px">
+                                <button id="add-item" type="button">Add item</button>
+                            </div>
+                        </div>
+
+                        <table class="items-list" id="items-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Weight (kg)</th>
+                                    <th>Service</th>
+                                    <th class="right">Item Price (Rp)</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="items-tbody">
+                                <!-- items will appear here -->
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="3" class="right muted">Estimated total</td>
+                                    <td class="right" id="total-price">Rp 0</td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+
+                        <!-- Hidden field that will contain a textual summary of items for the email -->
+                        <input type="hidden" name="items_summary" id="items-summary" value="" />
+
+                        <!-- FormSubmit control hidden inputs -->
+                        <input type="hidden" name="_subject" value="New laundry order from website">
+                        <input type="hidden" name="_captcha" value="false">
+
+                        <button type="submit">Send order</button>
+                    </form>
                 </div>
             </div>
             </div>
@@ -135,9 +168,13 @@
                 </div>
             </div>
         </main>
+        <footer class="contact">
+            <h3>Contact Information:</h3>
+            <h4>Mobile: 089129967283</h4>
+            <h4>Email: something@gmail.com</h4>
+            <h4>Adress: Street No.1</h4>
+        </footer>
     </header>
-
-    <body></body>
 
     <script src="script.js"></script>
 </body>
